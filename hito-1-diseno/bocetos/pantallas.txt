@@ -1,0 +1,11 @@
+PANTALLAS – MANTARRAYA PRODUCCIONES
+
+1. Home
+2. Login
+3. Registro
+4. Galería de servicios
+5. Detalle de servicio
+6. Solicitar cotización
+7. Mi perfil (cliente)
+8. Panel admin (Mantarraya)
+9. Crear / Editar servicio

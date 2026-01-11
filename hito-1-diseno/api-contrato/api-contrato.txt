@@ -1,0 +1,151 @@
+CONTRATO API REST – MANTARRAYA PRODUCCIONES
+
+BASE URL (ejemplo):
+/api/v1
+
+------------------------------------------
+AUTH
+
+POST /auth/register
+Body:
+{
+  "nombre": "Frana",
+  "email": "frana@mail.com",
+  "password": "123456"
+}
+Response 201:
+{
+  "message": "Usuario creado"
+}
+
+POST /auth/login
+Body:
+{
+  "email": "frana@mail.com",
+  "password": "123456"
+}
+Response 200:
+{
+  "token": "JWT_TOKEN",
+  "user": { "id": 1, "nombre": "Frana", "role": "client" }
+}
+
+GET /auth/me (Privado)
+Headers:
+Authorization: Bearer JWT_TOKEN
+Response 200:
+{
+  "id": 1,
+  "nombre": "Frana",
+  "email": "frana@mail.com",
+  "role": "client"
+}
+
+------------------------------------------
+SERVICIOS (SERVICES)
+
+GET /services (Público)
+Query opcional:
+?categoria=Escénico
+Response 200:
+[
+  {
+    "id": 10,
+    "titulo": "Videomapping escénico para shows",
+    "categoria": "Escénico",
+    "precio_desde": 150000,
+    "ubicacion": "Santiago, Chile",
+    "imagenes": ["https://..."],
+    "estado": "activo"
+  }
+]
+
+GET /services/:id (Público)
+Response 200:
+{
+  "id": 10,
+  "titulo": "Videomapping escénico para shows",
+  "descripcion": "Servicio de mapping para conciertos y performances...",
+  "categoria": "Escénico",
+  "precio_desde": 150000,
+  "ubicacion": "Santiago, Chile",
+  "imagenes": ["https://..."],
+  "estado": "activo",
+  "created_at": "2026-01-11"
+}
+
+POST /services (Privado ADMIN)
+Headers:
+Authorization: Bearer JWT_TOKEN
+Body:
+{
+  "titulo": "Mapping arquitectónico para fachadas",
+  "descripcion": "Diseño y proyección sobre superficie arquitectónica...",
+  "categoria": "Arquitectónico",
+  "precio_desde": 250000,
+  "ubicacion": "Chile",
+  "imagenes": ["https://..."],
+  "estado": "activo"
+}
+Response 201:
+{ "message": "Servicio creado", "id": 11 }
+
+PUT /services/:id (Privado ADMIN)
+Body: (campos editables)
+Response 200:
+{ "message": "Servicio actualizado" }
+
+DELETE /services/:id (Privado ADMIN)
+Response 200:
+{ "message": "Servicio eliminado" }
+
+------------------------------------------
+FAVORITOS
+
+GET /favorites (Privado CLIENTE)
+Headers:
+Authorization: Bearer JWT_TOKEN
+Response 200:
+[
+  { "id": 1, "service_id": 10 }
+]
+
+POST /favorites (Privado CLIENTE)
+Body:
+{ "service_id": 10 }
+Response 201:
+{ "message": "Agregado a favoritos" }
+
+DELETE /favorites/:id (Privado CLIENTE)
+Response 200:
+{ "message": "Eliminado de favoritos" }
+
+------------------------------------------
+COTIZACIONES (QUOTES)
+
+POST /quotes (Privado CLIENTE)
+Body:
+{
+  "service_id": 10,
+  "mensaje": "Hola, necesito mapping para un evento el 20 de marzo..."
+}
+Response 201:
+{ "message": "Solicitud enviada", "id": 5 }
+
+GET /quotes (Privado ADMIN)
+Response 200:
+[
+  {
+    "id": 5,
+    "user_id": 1,
+    "service_id": 10,
+    "mensaje": "Hola, necesito mapping...",
+    "estado": "pendiente"
+  }
+]
+
+PUT /quotes/:id (Privado ADMIN)
+Body:
+{ "estado": "respondida" }
+Response 200:
+{ "message": "Cotización actualizada" }

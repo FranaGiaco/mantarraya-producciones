@@ -1,0 +1,22 @@
+DEPENDENCIAS DEL PROYECTO – MANTARRAYA PRODUCCIONES
+
+Frontend:
+- React
+- React Router DOM
+- Framework CSS (Tailwind CSS o similar)
+- Axios
+
+Backend:
+- Node.js
+- Express
+- PostgreSQL
+- pg
+- bcrypt
+- jsonwebtoken
+- cors
+- dotenv
+
+Herramientas:
+- Git / GitHub
+- VS Code
+- Draw.io (diseño de base de datos)

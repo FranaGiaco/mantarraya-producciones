@@ -1,0 +1,53 @@
+BASE DE DATOS – MANTARRAYA PRODUCCIONES
+
+La base de datos del proyecto Mantarraya Producciones permite gestionar
+usuarios, servicios de videomapping, favoritos y solicitudes de cotización.
+
+--------------------------------------------------
+
+TABLA: users
+Almacena la información de los usuarios de la plataforma.
+
+- id (PK)
+- nombre
+- email
+- password
+- role (admin / client)
+- created_at
+
+--------------------------------------------------
+
+TABLA: services
+Almacena los servicios de videomapping ofrecidos por Mantarraya Producciones.
+
+- id (PK)
+- titulo
+- descripcion
+- categoria (Arquitectónico / Escénico / Artístico)
+- precio_desde
+- ubicacion
+- imagenes (URLs)
+- estado (activo / inactivo)
+- created_at
+
+--------------------------------------------------
+
+TABLA: favorites
+Relaciona usuarios con servicios guardados como favoritos.
+
+- id (PK)
+- user_id (FK → users.id)
+- service_id (FK → services.id)
+- created_at
+
+--------------------------------------------------
+
+TABLA: quotes
+Almacena las solicitudes de cotización realizadas por los clientes.
+
+- id (PK)
+- user_id (FK → users.id)
+- service_id (FK → services.id)
+- mensaje
+- estado (pendiente / respondida)
+- created_at

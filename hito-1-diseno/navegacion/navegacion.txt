@@ -1,0 +1,18 @@
+NAVEGACIÓN – MANTARRAYA PRODUCCIONES
+VISTAS PÚBLICAS
+- Home
+- Login
+- Registro
+- Galería de servicios
+- Detalle de servicio
+
+VISTAS PRIVADAS (CLIENTE)
+- Solicitar cotización
+- Mi perfil
+- Favoritos
+
+VISTAS PRIVADAS (ADMIN – Mantarraya)
+- Panel admin
+- Crear servicio
+- Editar servicio
+- Eliminar servicio
